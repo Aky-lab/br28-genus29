@@ -1,0 +1,35 @@
+Qx<x> := PolynomialRing(Rationals());
+K<w> := NumberField(x^2+5);
+E<X,Y,Z> := EllipticCurve([ K | 0,13+w,0,30+12*w,0 ]);
+P := E![-4+2*w,-12+6*w,1];
+T := E![0,0,1];
+lo, hi := RankBounds(E);
+assert lo eq 1 and hi eq 1;
+Tor, torMap := TorsionSubgroup(E);
+assert Invariants(Tor) eq [2];
+for ell in [2,3,5] do
+    assert #DivisionPoints(P,ell) eq 0;
+    assert #DivisionPoints(P+T,ell) eq 0;
+end for;
+A := AbelianGroup([0,2]);
+AtoE := map< A -> E | a :-> Eltseq(a)[1]*P+Eltseq(a)[2]*T >;
+P1 := ProjectiveSpace(Rationals(),1);
+smap := map< E -> P1 | [6*(5-w)*Z+(1-w)*X,36*Z] >;
+V, R := Chabauty(AtoE,smap);
+assert R eq 120;
+assert V eq { A!0, A.1, -A.1 };
+smapExt := Extend(smap);
+print "MAGMA_VERSION", GetVersion();
+print "RANK_BOUNDS", lo, hi;
+print "TORSION_INVARIANTS", Invariants(Tor);
+print "SATURATION_AT_2_3_5", true;
+print "CHABAUTY_SET", V;
+print "INDEX_INTEGER", R;
+print "RATIONAL_S_IMAGES", [ smapExt(AtoE(a)) : a in V ];
+print "ELLIPTIC_POINTS", [ AtoE(a) : a in V ];
+for a in V do
+    aa := Eltseq(a);
+    ss := smapExt(AtoE(a));
+    print "BR28_RECORD", aa[1], aa[2], ss[1], ss[2];
+end for;
+print "COVER113_BROOT_CLASSIFICATION_OK";

@@ -1,0 +1,16 @@
+Qx<x> := PolynomialRing(Rationals());
+K<w> := NumberField(x^2+5);
+E<X,Y,Z> := EllipticCurve([ K | 0,10+14*w,0,180*w,0 ]);
+P := E![-20-10*w,100-40*w,1];
+T := E![0,0,1];
+A := AbelianGroup([0,2]);
+AtoE := map< A -> E | a :-> Eltseq(a)[1]*P + Eltseq(a)[2]*T >;
+P1 := ProjectiveSpace(Rationals(),1);
+smap := map< E -> P1 | [-5*(5+w)*Z, X-30*Z] >;
+SetVerbose("EllChab",1);
+V, R := Chabauty(AtoE,smap : IndexBound:=2);
+print "CHABAUTY_SET", V;
+print "INDEX_INTEGER", R;
+smap := Extend(smap);
+print "RATIONAL_S_IMAGES", [ smap(AtoE(a)) : a in V ];
+print "ELLIPTIC_POINTS", [ AtoE(a) : a in V ];
