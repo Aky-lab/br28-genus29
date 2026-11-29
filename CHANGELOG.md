@@ -1,5 +1,9 @@
 # Changelog
 
+## Hexagon deposit preparation · 29 November 2026
+
+Pinned the verification supplement in the manuscript, separated the TeX upload from the external executable supplement, and repaired the four-cover proof link. The research-support invitation remains in the README. No mathematical claims changed.
+
 ## Research support · 27 November 2026
 
 Added a closing support note to the paper and a project-specific invitation to laboratories in the README. Rebuilt the PDF and submission archives. This is an editorial update.
