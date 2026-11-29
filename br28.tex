@@ -105,7 +105,7 @@ The pencil has base points in all three rational fibres, so the value of the map
 Over $-1$ the shared section has four quadratic factors in a separating coordinate. Their discriminants are $10u^2$ for $u=124,526,478,924$. At each of the eight conjugate points the local jet computation gives ramification index at least two. This accounts for the entire fibre and excludes rational lifts. Finally the linear map to the 25 cells evaluated on the table gives twelve zero first moments, twelve equal second moments and three distinct entries in every case. This proves Theorem~\ref{main}.
 
 \paragraph{Verification and credits.}
-The electronic supplement includes the three Magma V2.29-10 inputs and fresh outputs, the Singular and PARI/GP calculations, and the point-table and sieve code. Lean 4.30 checks normalization and distinctness, vanishing on 33 explicit generators, all cell and line-moment checks, and the finite squareclass sieve. The identification of those generators with the saturated ideal uses Singular; the global exhaustion uses the descents and computer algebra above. Standard background on covering and the Mordell--Weil sieve is given in \cite{bs1,bs2}. Akram Younso directed the project. AI agents developed the mathematical argument, computation, formal checks and manuscript.
+The electronic supplement is available from the \href{https://github.com/Aky-lab/br28-genus29/releases/tag/br28-verification-v1.0.0}{immutable BR28 verification release v1.0.0}. The reviewed source is in the \href{https://github.com/Aky-lab/br28-genus29/tree/5ad90069653cbb7eda0addfddcc3d001b170bd01}{verification repository \texttt{Aky-lab/br28-genus29} at revision \texttt{5ad9006}}. It includes the three Magma V2.29-10 inputs and fresh outputs, the Singular and PARI/GP calculations, and the point-table and sieve code. Lean 4.30 checks normalization and distinctness, vanishing on 33 explicit generators, all cell and line-moment checks, and the finite squareclass sieve. The identification of those generators with the saturated ideal uses Singular; the global exhaustion uses the descents and computer algebra above. Standard background on covering and the Mordell--Weil sieve is given in \cite{bs1,bs2}. Akram Younso directed the project. AI agents developed the mathematical argument, computation, formal checks and manuscript.
 
 \appendix
 \section{Defining equations and pencil}\label{forms}
@@ -147,8 +147,5 @@ The first nonzero entry is positive. The fibre labels give the value after resol
 \bibitem{ecdata} J. Cremona, \emph{Elliptic curve data}, generator tables and documentation, \url{https://johncremona.github.io/ecdata/}.
 \bibitem{magma} Computational Algebra Group, University of Sydney, \emph{Magma Handbook}, elliptic Chabauty over number fields, \url{https://magma.maths.usyd.edu.au/magma/handbook/text/1568}.
 \end{thebibliography}
-\paragraph{Research support.}
-I direct an independent programme of AI-assisted mathematical research in graph theory, number theory and arithmetic geometry. Access to frontier models limits how much of this work I can pursue and verify. I welcome support from AI research laboratories in the form of model access or compute credits.
-
 \end{document}
 
